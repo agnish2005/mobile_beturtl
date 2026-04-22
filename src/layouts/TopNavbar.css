@@ -1,0 +1,194 @@
+/* TopNavbar.css */
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #f0f0f0;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1024px;
+}
+
+/* ── Logo ── */
+.topnav__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  border: 2px solid #6b66f5;
+  background-color: #ffffff;
+  font-size: 17px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.topnav__logo-b {
+  font-weight: 800;
+  color: #1a1a1a;
+  font-family: "Georgia", serif;
+  letter-spacing: -1px;
+}
+
+.topnav__logo-t {
+  font-weight: 700;
+  color: #6b66f5;
+  font-family: "Georgia", serif;
+  letter-spacing: -1px;
+  position: relative;
+  top: 0px;
+}
+
+/* ── Search ── */
+.topnav__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  height: 42px;
+  background-color: #ffffff;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 22px;
+  padding: 0 14px;
+  min-width: 0;
+}
+
+.topnav__search-icon {
+  color: #aaaaaa;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.topnav__search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: #aaaaaa;
+  width: 100%;
+  font-family: inherit;
+  padding: 0;
+}
+
+.topnav__search-input::placeholder {
+  color: #aaaaaa;
+  font-size: 15px;
+}
+
+/* ── Action Buttons ── */
+.topnav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topnav__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background-color: #ebebf8;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.topnav__action-btn:active {
+  background-color: #ddddf4;
+}
+
+.topnav__icon {
+  color: #5b57d6;
+}
+
+.topnav__icon--sparkle {
+  color: #5b57d6;
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Avatar button ── */
+.topnav__action-btn--avatar {
+  background-color: #e8e8f5;
+}
+
+.topnav__avatar-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a4a6a;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+}
+
+/* ── Responsive: Tablet ── */
+@media (min-width: 376px) and (max-width: 1024px) {
+  .topnav {
+    padding: 14px 20px;
+    gap: 12px;
+  }
+
+  .topnav__logo {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    font-size: 18px;
+  }
+
+  .topnav__search {
+    height: 46px;
+    padding: 0 18px;
+  }
+
+  .topnav__search-input {
+    font-size: 16px;
+  }
+
+  .topnav__search-input::placeholder {
+    font-size: 16px;
+  }
+
+  .topnav__action-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+}
+
+/* ── Mobile base (320px–375px) ── */
+@media (max-width: 375px) {
+  .topnav {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .topnav__logo {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 15px;
+  }
+
+  .topnav__search {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .topnav__action-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+  }
+
+  .topnav__actions {
+    gap: 6px;
+  }
+}

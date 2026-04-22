@@ -1,0 +1,328 @@
+/* ---------- Reset / Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Root ---------- */
+.sp-root {
+    min-height: 100vh;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: -apple-system, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.sp-container {
+    width: 100%;
+    max-width: 850px;
+    min-width: 320px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.sp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(16px, 3vw, 24px) clamp(16px, 4vw, 28px);
+    padding-bottom: clamp(8px, 1.5vw, 16px);
+}
+
+.sp-back-btn {
+    width: clamp(40px, 10vw, 52px);
+    height: clamp(40px, 10vw, 52px);
+    border-radius: 14px;
+    border: 1.5px solid #e8e8e8;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #1a1a1a;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+    flex-shrink: 0;
+}
+
+.sp-back-btn:hover {
+    background: #f5f5f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sp-back-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sp-logo-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sp-logo {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+.sp-header-spacer {
+    width: clamp(40px, 10vw, 52px);
+    flex-shrink: 0;
+}
+
+/* ---------- Body ---------- */
+.sp-body {
+    padding: clamp(24px, 5vw, 40px) clamp(20px, 5vw, 40px) clamp(32px, 6vw, 48px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Title & Subtitle ---------- */
+.sp-title {
+    font-size: clamp(26px, 6.5vw, 38px);
+    font-weight: 450;
+    color: #0f0f0f;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-bottom: clamp(6px, 1.5vw, 10px);
+}
+
+.sp-subtitle {
+    font-size: clamp(13px, 3.2vw, 16px);
+    color: #8a8a8a;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: clamp(24px, 5vw, 36px);
+}
+
+/* ---------- Name Row (First + Last side by side) ---------- */
+.sp-name-row {
+    display: flex;
+    gap: clamp(10px, 2.5vw, 16px);
+    margin-bottom: clamp(14px, 3vw, 20px);
+}
+
+.sp-name-field {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0 !important;
+}
+
+/* ---------- MUI TextField Wrappers ---------- */
+.sp-mui-field {
+    margin-bottom: clamp(14px, 3vw, 20px);
+}
+
+.sp-mui-field--last {
+    margin-bottom: clamp(20px, 5vw, 30px);
+}
+
+/* Ensure MUI inputs inherit the page font */
+.sp-mui-field .MuiInputBase-root,
+.sp-mui-field .MuiInputLabel-root,
+.sp-name-field .MuiInputBase-root,
+.sp-name-field .MuiInputLabel-root {
+    font-family: -apple-system, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif !important;
+}
+
+/* ---------- Create Account Button ---------- */
+.sp-create-btn {
+    width: 100%;
+    height: clamp(54px, 13vw, 68px);
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #4a3de8 0%, #8a3bc9 55%, #c43b8e 100%);
+    color: #ffffff;
+    font-size: clamp(15px, 3.8vw, 18px);
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: 0.01em;
+    box-shadow: 0 6px 24px rgba(74, 61, 232, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    margin-bottom: clamp(20px, 5vw, 32px);
+}
+
+.sp-create-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 32px rgba(74, 61, 232, 0.45);
+}
+
+.sp-create-btn:active {
+    transform: translateY(0);
+    opacity: 0.9;
+}
+
+.sp-arrow {
+    font-size: clamp(16px, 4vw, 20px);
+    line-height: 1;
+}
+
+/* ---------- Divider ---------- */
+.sp-divider {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 14px);
+    margin-bottom: clamp(16px, 4vw, 24px);
+}
+
+.sp-divider-line {
+    flex: 1;
+    height: 1px;
+    background: #e8e8e8;
+    display: block;
+}
+
+.sp-divider-text {
+    font-size: clamp(12px, 3vw, 14px);
+    color: #a0a0a0;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* ---------- Social Buttons ---------- */
+.sp-social-btn {
+    width: 100%;
+    height: clamp(52px, 12vw, 64px);
+    border-radius: 14px;
+    font-size: clamp(14px, 3.4vw, 16px);
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    gap: clamp(10px, 2.5vw, 14px);
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    margin-bottom: clamp(12px, 2.5vw, 16px);
+    letter-spacing: 0.01em;
+}
+
+.sp-social-btn:hover {
+    transform: translateY(-1px);
+}
+
+.sp-social-btn:active {
+    transform: translateY(0);
+    opacity: 0.9;
+}
+
+.sp-google-btn {
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1.5px solid #e0e0e0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sp-google-btn:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    border-color: #d0d0d0;
+}
+
+.sp-facebook-btn {
+    background: #1877F2;
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(24, 119, 242, 0.3);
+}
+
+.sp-facebook-btn:hover {
+    box-shadow: 0 6px 22px rgba(24, 119, 242, 0.42);
+}
+
+.sp-x-btn {
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    margin-bottom: 0;
+}
+
+.sp-x-btn:hover {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- Security Footer ---------- */
+.sp-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #b0b0b0;
+    font-size: clamp(11px, 2.8vw, 13px);
+    font-weight: 400;
+    margin-top: clamp(22px, 5vw, 32px);
+    margin-bottom: clamp(10px, 2.5vw, 16px);
+}
+
+.sp-security svg {
+    width: clamp(14px, 3.5vw, 16px);
+    height: clamp(14px, 3.5vw, 16px);
+    flex-shrink: 0;
+}
+
+/* ---------- Sign In Link ---------- */
+.sp-signin {
+    text-align: center;
+    font-size: clamp(12px, 3vw, 14px);
+    color: #8a8a8a;
+    font-weight: 400;
+}
+
+.sp-signin-link {
+    color: #4a3de8;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+}
+
+.sp-signin-link:hover {
+    opacity: 0.75;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+
+/* Large tablets (601–850px) */
+@media (min-width: 601px) and (max-width: 850px) {
+    .sp-body {
+        padding-left: clamp(32px, 8vw, 72px);
+        padding-right: clamp(32px, 8vw, 72px);
+    }
+
+    .sp-title {
+        font-size: clamp(30px, 5vw, 40px);
+    }
+}
+
+/* Small phones (≤374px) */
+@media (max-width: 374px) {
+    .sp-body {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .sp-name-row {
+        flex-direction: column;
+        gap: clamp(14px, 3vw, 20px);
+    }
+}
+
+/* Notch / safe area */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .sp-body {
+        padding-bottom: calc(clamp(32px, 6vw, 48px) + env(safe-area-inset-bottom));
+    }
+}

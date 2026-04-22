@@ -1,0 +1,269 @@
+/* ── Global reset ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+/* ── Page ─────────────────────────────────────────────────── */
+.watchlist-page {
+    background: #ffffff;
+    width: 100vw;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* dynamic viewport for mobile browsers   */
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    /* respect notch / home-indicator */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.wl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 8px;
+}
+
+.wl-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: -0.3px;
+}
+
+.wl-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: #111111;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* comfortable tap target */
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    active-color: transparent;
+}
+
+.icon-btn:active {
+    opacity: 0.45;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.wl-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    /* smooth momentum scroll on iOS */
+}
+
+.wl-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.wl-tab {
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555555;
+    /* comfortable tap target */
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+}
+
+.wl-tab--icon {
+    padding: 0 14px;
+    font-size: 15px;
+}
+
+.wl-tab--active {
+    background: #f0f0f0;
+    border-color: #c8c8c8;
+    color: #111111;
+    font-weight: 600;
+}
+
+.wl-tab:active {
+    opacity: 0.55;
+}
+
+/* ── Column labels ────────────────────────────────────────── */
+.wl-col-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px 6px;
+    font-size: 11px;
+    color: #aaaaaa;
+    font-weight: 400;
+}
+
+/* ── Coin list ────────────────────────────────────────────── */
+.wl-list {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ── Row wrapper ──────────────────────────────────────────── */
+.coin-row-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+/* ── Sliding row content ──────────────────────────────────── */
+.coin-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid #f5f5f5;
+    transition: background 0.15s;
+    cursor: pointer;
+    /* allow vertical scroll; horizontal handled manually */
+}
+
+.coin-row--open {
+    transform: translateX(-200px);
+}
+
+/* ── Coin left ────────────────────────────────────────────── */
+.coin-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.coin-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f5f5f5;
+}
+
+.coin-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.coin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.coin-symbol {
+    font-size: 15px;
+    font-weight: 500;
+    color: #111111;
+}
+
+.coin-pair {
+    font-size: 11px;
+    color: #999999;
+}
+
+/* ── Coin right ───────────────────────────────────────────── */
+.coin-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.coin-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.coin-change {
+    font-size: 11px;
+    font-weight: 500;
+    color: #22c55e;
+}
+
+/* ── Swipe action buttons ─────────────────────────────────── */
+.coin-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 200px;
+    display: flex;
+    z-index: 1;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.coin-actions--visible {
+    transform: translateX(0);
+}
+
+.action-btn {
+    flex: 1;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    padding: 0;
+    /* native-feel press state */
+    transition: filter 0.1s;
+}
+
+.action-btn:active {
+    filter: brightness(0.82);
+}
+
+.action-icon {
+    font-size: 18px;
+}
+
+.action-btn--edit {
+    background: #2563eb;
+}
+
+.action-btn--alert {
+    background: #f97316;
+}
+
+.action-btn--delete {
+    background: #ef4444;
+}
